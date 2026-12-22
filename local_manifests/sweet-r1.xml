@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Android 17 r1 / crDroid 17.0 interim foundation for sweet.
+       Install exactly one sweet local manifest: this OR sweet.xml (QPR2), never both.
+       Copy this file to .repo/local_manifests/sweet.xml in the Android source root
+       after the dependent Foundation PRs are merged. Replace competing declarations.
+       The entire original r1 WFD vendor is selected: no build hooks or blob patches.
+       A coherent static source selection is not a successful build or hardware test. -->
+  <remote name="sweet-github" fetch="https://github.com/" />
+  <remote name="sweet-gitlab" fetch="https://gitlab.com/" />
+
+  <!-- The native PixelOS r1 CAF sources are LineageOS lineage-24.0.
+       crDroid already supplies matching audio, media, CAF common (with all linkfiles)
+       and legacy vendor sepolicy. Only its alternate display fork is replaced. -->
+  <remove-project name="crdroidandroid/android_hardware_qcom_display" path="hardware/qcom-caf/sm8150/display" optional="true" />
+
+  <!-- Own device, common tree, kernel and GApps: use production branches, not commit pins. -->
+  <project path="device/xiaomi/sweet" name="zrDroid/device_xiaomi_sweet" remote="sweet-github" revision="refs/heads/seventeen" />
+  <project path="device/xiaomi/sm6150-common" name="zrDroid/device_xiaomi_sm6150-common" remote="sweet-github" revision="refs/heads/seventeen" />
+  <project path="kernel/xiaomi/sm6150" name="zrDroid/android_kernel_xiaomi_sm6150" remote="sweet-github" revision="refs/heads/seventeen-qpr2" />
+  <project path="vendor/gapps" name="zrDroid/vendor_gapps" remote="sweet-github" revision="refs/heads/cinnamonbun" />
+
+  <!-- Native PixelOS r1 vendor branches: WFD V5, matching source audio and camera ABI. -->
+  <project path="vendor/xiaomi/sweet" name="NoPrincessHere/proprietary_vendor_xiaomi_sweet" remote="sweet-gitlab" revision="refs/heads/seventeen" />
+  <project path="vendor/xiaomi/sm6150-common" name="NoPrincessHere/proprietary_vendor_xiaomi_sm6150-common" remote="sweet-gitlab" revision="refs/heads/seventeen" />
+  <project path="vendor/miuicamera-sweet" name="NoPrincessHere/proprietary_vendor_miuicamera-sweet" remote="sweet-gitlab" revision="refs/heads/seventeen" />
+  <project path="vendor/oneplus/dolby" name="NoPrincessHere/proprietary_vendor_oneplus_dolby" remote="sweet-gitlab" revision="refs/heads/seventeen" />
+
+  <!-- Native r1 Dolby app API. The Xiaomi QPR2 delta is only two explicit C++ headers. -->
+  <project path="packages/apps/DolbyAtmos" name="PixelOS-AOSP/android_packages_apps_DolbyAtmos" remote="sweet-github" revision="refs/heads/seventeen" />
+  <project path="hardware/xiaomi" name="PixelOS-AOSP/android_hardware_xiaomi" remote="sweet-github" revision="refs/heads/seventeen-qpr2" />
+  <project path="hardware/qcom-caf/sm8150/display" name="LineageOS/android_hardware_qcom_display" remote="sweet-github" revision="refs/heads/lineage-24.0-caf-sm8150" groups="qcom" />
+</manifest>
