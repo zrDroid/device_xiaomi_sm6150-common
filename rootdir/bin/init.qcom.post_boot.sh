@@ -30,6 +30,11 @@
 target=`getprop ro.board.platform`
 
 function configure_memory_parameters() {
+    # Sweet uses userspace LMKD; retain legacy tuning for other devices.
+    if [ "$(getprop ro.product.vendor.device)" = "sweet" ]; then
+        return
+    fi
+
     # Set Memory parameters.
     #
     # Set per_process_reclaim tuning parameters
