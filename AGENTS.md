@@ -52,7 +52,7 @@ Maintain this checklist in this canonical file. Mark an item [x] only when its s
 
 ### Phase 2 — Correctness: memory and filesystems
 
-- [ ] Enable real PSI, Memcg and swap accounting; disable Simple LMK and its stub in a coherent kernel/Android change. Resolve cgroup/task-profile/init/LMKD dependencies, including obsolete stune, memcg and legacy LMK actions as appropriate to the final configuration; preserve any still-functional actions. Confirm effective config and absence of duplicate PSI/kill paths.
+- [ ] Enable real PSI, Memcg and swap accounting; disable Simple LMK and its stub in a coherent kernel/Android change. Resolve cgroup/task-profile/init/LMKD dependencies, including obsolete stune, memcg and legacy LMK actions as appropriate to the final configuration; preserve any still-functional actions. Confirm effective config and absence of duplicate PSI/kill paths. Device logs (2026-12-23): empty PSI, no memory controller, 12 Simple LMK kills and `/proc/config.gz` matching `stock_defconfig`; paired memory transition prepared (kernel `d3344bcadf6d`), pending merged build and runtime/VINTF validation. Keep MGLRU off for this transition.
 - [ ] Select classic LRU initially; keep MGLRU disabled. Remove or disable only unwanted automatic reclaim policy, not useful interfaces without cause.
 - [ ] Remove ZRAM size override and disable deduplication/default writeback. Set LZ4 and one explicit userspace size policy; confirm swap setup.
 - [ ] Retain EROFS and adopt conservative F2FS policy while preserving existing-data, encryption and recovery compatibility.
