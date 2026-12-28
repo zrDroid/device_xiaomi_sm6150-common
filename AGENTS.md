@@ -73,3 +73,7 @@ Maintain this checklist in this canonical file. Mark an item [x] only when its s
 ### Deferred — not part of the initial baseline
 
 - [ ] Consider MGLRU with Memcg only after stable baseline; assess the specific backport and adopt it only if justified. **Deferred/beyond scope by owner decision:** no investigation or implementation in this closure; not a release blocker.
+
+## Binding Git and upstream rules
+
+The [canonical cross-repository zrDroid Git and upstream rules](https://github.com/zrDroid/android_vendor_crdroid/blob/17.0/AGENTS.md) apply here in addition to this project's rules. Read the canonical document before working on any zrDroid repository, including related vendor, kernel, hardware, platform and build forks. Its scope is Git provenance and integration policy, not new authorization to change devices or branches. Do not import third-party commits via API reconstruction; use native `git cherry-pick -x` preserving authors, author dates and messages. Prefer upstream rebase and Rebase and Merge; keep independently authored changes separate. Explicitly coordinate history rewrites and use only `--force-with-lease`. If authenticated native Git access is unavailable, provide the owner the exact commands instead. No already merged history may be rewritten without express approval.
